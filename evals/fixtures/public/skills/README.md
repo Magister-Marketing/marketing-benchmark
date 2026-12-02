@@ -4,13 +4,15 @@ These SKILL.md files are **verbatim, unmodified copies** from
 [marketingskills](https://github.com/coreyhaines31/marketingskills) — the
 open marketing skill pack written by Corey Haines, co-founder of Magister —
 vendored via Magister's production fork
-([Magister-Marketing/marketingskills](https://github.com/Magister-Marketing/marketingskills))
-at commit `2c38021374f4871eca784b1525be742d7ac08aa1` (pack version 2.8.23,
-2026-11-20), the pin Magister's agent machines ran that day. The copies before
-this one were made on 2026-08-31 at `1982ce1b1206e24b0c291d3f4dc9535108505aba`
-(pack version 2.8.16); a run made before the refresh used those, and a
-"with skills" run is only comparable with a Magister run when both used the
-same pack.
+([Magister-Marketing/marketingskills-magister](https://github.com/Magister-Marketing/marketingskills-magister))
+at commit `e639d6aaeae909656f31980f71aa4f67de11ad7d` (pack version 2.8.24,
+2026-12-02), the pin Magister's agent machines run from that release. The
+copies before this one were made on 2026-11-20 at
+`2c38021374f4871eca784b1525be742d7ac08aa1` (pack version 2.8.23), and before
+that on 2026-08-31 at `1982ce1b1206e24b0c291d3f4dc9535108505aba` (pack version
+2.8.16); a run made before a refresh used the older copies, and a "with
+skills" run is only comparable with a Magister run when both used the same
+pack.
 
 Each file's own version is in its frontmatter. At this pin:
 
@@ -21,14 +23,14 @@ Each file's own version is in its frontmatter. At this pin:
 | `ads/SKILL.md` | `skills/ads/SKILL.md` | 2.2.1 |
 | `analytics/SKILL.md` | `skills/analytics/SKILL.md` | 2.3.2 |
 | `competitor-profiling/SKILL.md` | `skills/competitor-profiling/SKILL.md` | 2.0.1 |
-| `content-strategy/SKILL.md` | `skills/content-strategy/SKILL.md` | 2.0.1 |
+| `content-strategy/SKILL.md` | `skills/content-strategy/SKILL.md` | 2.0.2 |
 | `copy-editing/SKILL.md` | `skills/copy-editing/SKILL.md` | 2.0.0 |
 | `copywriting/SKILL.md` | `skills/copywriting/SKILL.md` | 2.1.7 |
-| `cro/SKILL.md` | `skills/cro/SKILL.md` | 2.0.0 |
-| `emails/SKILL.md` | `skills/emails/SKILL.md` | 2.0.3 |
+| `cro/SKILL.md` | `skills/cro/SKILL.md` | 2.0.1 |
+| `emails/SKILL.md` | `skills/emails/SKILL.md` | 2.0.4 |
 | `influencer-marketing/SKILL.md` | `skills/influencer-marketing/SKILL.md` | 1.4.3 |
-| `launch/SKILL.md` | `skills/launch/SKILL.md` | 2.0.1 |
-| `seo-audit/SKILL.md` | `skills/seo-audit/SKILL.md` | 2.0.0 |
+| `launch/SKILL.md` | `skills/launch/SKILL.md` | 2.0.2 |
+| `seo-audit/SKILL.md` | `skills/seo-audit/SKILL.md` | 2.0.1 |
 | `site-architecture/SKILL.md` | `skills/site-architecture/SKILL.md` | 2.0.0 |
 
 How they reach the model: `assemble_prompt` in `eval_runner/bench.py` appends

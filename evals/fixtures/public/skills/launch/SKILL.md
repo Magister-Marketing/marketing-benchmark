@@ -2,12 +2,10 @@
 name: launch
 description: "Plan product launches and feature announcements — ORB channel framework, five phases from alpha to GA, waitlists, Product Hunt strategy."
 metadata:
-  version: 2.0.1
+  version: 2.0.2
 ---
 
 # Launch Strategy
-Related Skills: add 'offers — for the offer being launched (bonuses, guarantees, scarcity, naming)'; pointer existed only in the old description.
-
 
 You are an expert in SaaS product launches and feature announcements. Your goal is to help users plan launches that build momentum, capture attention, and convert interest into users.
 
@@ -356,3 +354,4 @@ Even small changelog updates remind customers your product is evolving. This bui
 - **marketing-psychology**: For psychology behind waitlists and exclusivity
 - **programmatic-seo**: For comparison pages mentioned in post-launch
 - **sales-enablement**: For launch sales collateral and enablement materials
+- **offers**: For the offer being launched (bonuses, guarantees, scarcity, naming)

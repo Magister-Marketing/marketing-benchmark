@@ -2,7 +2,7 @@
 name: content-strategy
 description: "Plan what content to create — pillars, topic clusters, keyword research by buyer stage, ideation from customer data, prioritized roadmap."
 metadata:
-  version: 2.0.1
+  version: 2.0.2
 ---
 
 # Content Strategy

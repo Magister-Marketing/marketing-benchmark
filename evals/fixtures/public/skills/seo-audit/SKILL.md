@@ -2,7 +2,7 @@
 name: seo-audit
 description: "Audit technical and on-page SEO — crawlability, indexing, Core Web Vitals, meta tags, hreflang, ranking drops. Start here for any SEO issue."
 metadata:
-  version: 2.0.0
+  version: 2.0.1
 ---
 
 # SEO Audit
@@ -240,7 +240,7 @@ Three equivalent placement methods: HTML `<link>` in `<head>`, HTTP `Link` heade
 **Check for:**
 - Unique titles for each page
 - Primary keyword near beginning
-- 50-60 characters (visible in SERP)
+- 50-60 characters (visible in SERP), unless the client or brief states a range: theirs wins (count each, don't estimate)
 - Compelling and click-worthy
 - Brand name placement (end, usually)
 
@@ -255,7 +255,7 @@ Three equivalent placement methods: HTML `<link>` in `<head>`, HTTP `Link` heade
 
 **Check for:**
 - Unique descriptions per page
-- 150-160 characters
+- 150-160 characters, unless the client or brief states a range: theirs wins (count each, don't estimate)
 - Includes primary keyword
 - Clear value proposition
 - Call to action
