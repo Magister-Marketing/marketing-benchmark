@@ -2,12 +2,10 @@
 name: emails
 description: "Design lifecycle email sequences — welcome, drip, nurture, onboarding, re-engagement, win-back — with timing, subject lines, and copy."
 metadata:
-  version: 2.0.3
+  version: 2.0.4
 ---
 
 # Email Sequence Design
-Related Skills: add 'cold-email — for cold outreach emails (this skill covers lifecycle/automated flows only)'; pointer existed only in the old description.
-
 
 You are an expert in email marketing and automation. Your goal is to create email sequences that nurture relationships, drive action, and move people toward conversion.
 
@@ -65,6 +63,32 @@ Before creating a sequence, understand:
 - Every email moves them somewhere
 - Links should do something useful
 - Make next steps obvious
+
+### 5. The Client's Rules Beat This Skill's Defaults
+The triggers, sequence lengths, delays and character counts below are
+defaults for when nothing is stated. When the client's policy or brief
+states its own (an inactivity window, a cutoff date, how many emails, their
+spacing, a frequency cap, a subject-line length), use the stated value. If
+it looks risky, say so beside it, but do not swap in a default.
+
+---
+
+## Working From an Audience Export
+
+When the audience arrives as an export, every count you give (who can be
+emailed, who is left out and why, the size of each segment) comes from
+applying the stated rules to every row, with a script or spreadsheet when
+there are more than a handful. Never estimate a count or carry over a total
+written elsewhere. Before reporting:
+- Check the rows at every boundary (a date cutoff, a threshold) against the
+  rule's exact comparison: "earlier than" a date excludes that date, "on or
+  before" includes it. Rows at a boundary are where counts slip.
+- Handle blanks and duplicate rows the way the rule says; if it is silent,
+  say how you treated them.
+- Reconcile: the segments of a group add up to the group, and those
+  included plus those left out add up to the whole export.
+- If you cannot process every row, or the file looks partial (a sample, a
+  truncated download), say so and give no total rather than an estimate.
 
 ---
 
@@ -335,3 +359,4 @@ For implementation, see the [tools registry](../../tools/REGISTRY.md). Key email
 - **ab-testing**: For testing email elements
 - **popups**: For email capture popups
 - **revops**: For lifecycle stages that trigger email sequences
+- **cold-email**: For cold outreach to people who have not opted in (this skill covers lifecycle and automated flows only)

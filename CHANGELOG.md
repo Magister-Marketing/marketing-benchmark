@@ -2,6 +2,16 @@
 
 ## Unreleased
 
+- The "with skills" arm's vendored skill files are refreshed, unchanged,
+  to Magister's marketingskills fork at `e639d6a` (pack version 2.8.24).
+  Five of the fourteen files change. `emails` (2.0.4) and `seo-audit` (2.0.1)
+  change in substance: a limit the client or brief states beats the skill's
+  default lengths and timings, and `emails` gains rules for counting an
+  audience from an export's rows. `cro` (2.0.1) and `launch` (2.0.2) lose an
+  editing note that sat at the top of the body, and `content-strategy`
+  (2.0.2) changes only its version line. A "with skills" run made before
+  this refresh used 2.8.23 and is not comparable with one made after it.
+
 - Public release: the repository is released under the MIT License
   (`LICENSE`, and `license = "MIT"` in `pyproject.toml`, which now needs
   setuptools 77 or newer to build). `SECURITY.md` asks for vulnerability
