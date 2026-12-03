@@ -9,7 +9,7 @@
 | **Magister harness (production agent)** | `20260826-053858-0af06e7c` | **14/18** | — |
 
 The Magister arm ran the identical 18 tasks through the production Magister
-agent on the internal Team+Test canary project: same task prompts and source
+agent on an internal test project: same task prompts and source
 fixtures, no inlined skill text — the machine brings its own marketingskills
 pack, hosted tools, and web research, exactly as it does for customers.
 Result: **+2 tasks over the same model with skills in the prompt, +3 over the

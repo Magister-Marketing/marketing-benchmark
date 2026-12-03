@@ -2,6 +2,16 @@
 
 ## Unreleased
 
+- Public-repository tidy. Two lane scenarios that named a real business and a
+  personal test account are gone from `evals/scenarios/`; the tests that
+  exercised their outcome kinds read made-up copies in
+  `tests/fixtures/scenarios/`. The export check now covers every tracked file,
+  not only the package, and lists names that must not appear by SHA-256
+  rather than in clear text, so the list no longer publishes what it guards.
+  `AGENTS.md`, the open-source notes and a few result notes no longer read as
+  if the repository were private or use Magister's internal names; the
+  pre-publication checklist is removed.
+
 - Seven board tasks paste a different skill in the "with skills" arm, under
   one rule written in `docs/TASKS.md` ("Which skills a task lists"): where
   the pack has a skill whose description names the task's job, the task did

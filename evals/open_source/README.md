@@ -50,7 +50,3 @@ the agent workspace or MCP resources.
 Temporary workspaces and strict MCP configuration are isolation layers, not an
 operating-system sandbox. Follow `SECURITY.md` when testing an untrusted agent
 or when strict oracle isolation is required.
-
-This private repository is a technical release candidate, not a publication
-grant. An approved license, security contact, provenance review, and release
-approval are still required before changing its visibility.

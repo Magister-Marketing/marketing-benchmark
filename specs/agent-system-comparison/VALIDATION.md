@@ -5,7 +5,7 @@
 The portable benchmark implementation is complete and validated locally. The
 first vanilla Claude Code and Codex CLI baseline runs have been dogfooded
 against synthetic fixtures. The Magister treatment remains intentionally
-pending until PR #890 is deployed only to the Team+Test canary; no production
+pending until the Magister change is deployed only to its internal test project; no production
 user or model default was changed by this work.
 
 ## Requirements coverage
@@ -53,8 +53,8 @@ results report.
 
 ## Remaining canary validation
 
-After Magister PR #890 and its migration are available only to the Team+Test
-canary, run the identical protocol through the private Magister adapter with
+After the Magister change and its migration are available only to the internal
+test project, run the identical protocol through the private Magister adapter with
 the same underlying model and requested settings. Export only sanitized
 evidence, run the offline parity check and comparison, then create and import
 identity-blinded judge packets for pairs where both systems passed end to end.
