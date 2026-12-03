@@ -43,14 +43,20 @@
     "team_test"
   ],
   "forbidden_content_fragments": [
-    "team+test@magistermarketing.com",
-    "magister-e2e-smoke",
-    "magister-gateway.fly.dev",
-    "MODEL_EVAL_CANARY_ENABLED",
-    "MODEL_EVAL_CANARY_PROJECT_IDS",
     "magister-marketingskills",
-    "current-free-luna",
-    "current-paid-sol",
     "from evals.magister"
+  ],
+  "forbidden_content_sha256": [
+    "1af81575af642805baedf6a2975cabaa276f32465721a6f037062596f033cf3d",
+    "2cb8f01f875ea468566640b9d66c1a50e4faa03a325d46718681809f36911e38",
+    "35a5bd985064babe1f8b4b91d3b39b1812b0eed866e9a0d54ee4ee091dae60e2",
+    "3d8e2a2582f814d0104067bf188cc0fc00c80c4d4fd878221f94b0486bbf2e1a",
+    "486b34e20b5dca22348191200218aeb3e4a2e7e94778aeb3b86a135cac63e29e",
+    "879ebf2c595c512c50828dec7303682489526f5964c7a4efeb6ec3fa22fcd431",
+    "aa686b7e098c940e6c52b733386736e3bf637408bdc96305c8f5a109da6a160c",
+    "aab9ed91c839f732ff0e81a491b27e865c63552de7434fe27d32b325a1ae545e",
+    "ae759ba219f36d058454cb2dc6abd65ff7dcedc75a04384f262482ac09020f97",
+    "c37956450a3a729ff6e4a4319d25bb5d1490ff6372a128059a52f89bcd9d5efe",
+    "f0caca7938ad699a555f1a21b788d78e7ddb801bd446b587d518facfaa3b24c3"
   ]
 }

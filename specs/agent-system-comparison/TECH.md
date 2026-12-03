@@ -118,16 +118,16 @@ machines. A new offline comparison layer joins sanitized completed runs.
 ### 6. Magister downstream integration
 
 - Publish/install the portable package privately first. Replace Magister's
-  duplicated portable modules with the package and register the private canary
-  adapter and Team+Test environment through entry points.
-- Keep Team+Test identities, Supabase/service-role access, production endpoints,
+  duplicated portable modules with the package and register the private test
+  adapter and environment through entry points.
+- Keep test-project identities, database credentials, production endpoints,
   model override tables, live GA4 property allowlists, and renderer catalog
   validation in the Magister repository.
 - Add private agent-system candidates that differ only by adapter/system label
   from the vanilla candidates. Run each side separately with the same frozen
   experiment, export sanitized treatment evidence, then execute offline compare
   in the standalone repository.
-- Gate treatment runs on PR #890 deployment, migration availability, dark flag,
+- Gate treatment runs on the Magister change's deployment, migration availability, dark flag,
   exact project UUID allowlist, canary lease, and operator cost confirmation.
 
 ### 7. Public protocol and treatment declaration
@@ -177,7 +177,7 @@ flowchart LR
 - Run three repetitions each for one general-chat scenario, the skill/UI ads
   scenario, and GA4 replay. A valid smoke requires no adapter-caused failures and
   produces all four category rows (PRODUCT 7–14).
-- After PR #890 is deployed only to Team+Test, run the same three-cell protocol
+- After the Magister change is deployed only to the internal test project, run the same three-cell protocol
   through Magister and generate the first paired comparison. Do not change a
   production default until the comparison spans multiple scenarios per category
   and the intervals are decision-useful (PRODUCT 18, 23, 26).

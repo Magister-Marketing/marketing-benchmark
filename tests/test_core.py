@@ -1398,3 +1398,18 @@ def test_clean_room_boundary_contains_no_private_magister_code() -> None:
     payload = json.loads(result.stdout)
     assert payload["private_paths_included"] == []
     assert payload["private_content_included"] == []
+
+
+def test_hashed_names_are_caught_as_tokens_and_as_phrases() -> None:
+    """The boundary lists private names by hash; made-up names stand in here."""
+    import hashlib
+    import importlib.util
+
+    spec = importlib.util.spec_from_file_location("export_eval_runner", REPO_ROOT / "scripts/export-eval-runner.py")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    names = ["bayview fine art", "ops@example.test", "secret-host.example", "quietname"]
+    hashes = {hashlib.sha256(name.encode()).hexdigest() for name in names}
+    text = "Visit Bayview\nFine Art at https://secret-host.example/x, mail OPS@example.test or @quietname_tech.".casefold()
+    assert module._hashed_hits(text, hashes) == sorted(names)
+    assert module._hashed_hits("bayview art, fine host.example", hashes) == []

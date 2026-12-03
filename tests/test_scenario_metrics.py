@@ -219,7 +219,7 @@ def test_summary_compare_and_tables(record: dict) -> None:
 
 def test_report_cli_writes_summary(tmp_path: Path, record: dict, capsys: pytest.CaptureFixture[str]) -> None:
     run = tmp_path / "run"
-    scenario = json.loads((REPO_ROOT / "evals/scenarios/share-flood-guide-instagram.json").read_text())
+    scenario = json.loads((REPO_ROOT / "tests/fixtures/scenarios/share-flood-guide-instagram.json").read_text())
     run.mkdir()
     (run / "scenario.json").write_text(json.dumps(scenario))
     origin = dict(record, repetition=0, label="origin")
@@ -284,7 +284,7 @@ def test_report_has_no_caveat_for_a_suite_scenario_and_takes_one_from_the_earlie
     assert json.loads((after / "summary.json").read_text())["caveat"] is None
     # Beside an earlier run of an earlier kind, the comparison's pass rates carry the caveat.
     earlier = _write_run(tmp_path, "earlier", record, json.loads(
-        (REPO_ROOT / "evals/scenarios/share-flood-guide-instagram.json").read_text()))
+        (REPO_ROOT / "tests/fixtures/scenarios/share-flood-guide-instagram.json").read_text()))
     assert report_main([str(after), "--before", str(earlier)]) == 0
     assert "not a pass rate" in capsys.readouterr().out
 

@@ -61,6 +61,5 @@ Magister arm (all-in agent-turn token bill).
 - Bridge fix shipped en route (magister-marketing PR #1552, `a7345bedf`):
   the committed bridge passed a stale `idle_timeout` kwarg that main's
   `e2e_support.run_agent_trace` no longer accepts; every attempt errored
-  instantly. Also: standalone bridge launches must export the
-  Makefile-owned `CANARY_EMAILS` cohort or the Team+Test doctor fails
-  `canary_membership`.
+  instantly. Also: a bridge launched on its own must carry the internal
+  test project's environment, or its pre-flight check fails.

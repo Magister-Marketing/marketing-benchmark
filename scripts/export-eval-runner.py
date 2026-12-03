@@ -5,8 +5,11 @@ from __future__ import annotations
 
 import argparse
 import fnmatch
+import hashlib
 import json
+import re
 import shutil
+import subprocess
 import sys
 from pathlib import Path
 from typing import Any
@@ -53,6 +56,33 @@ def public_files(manifest: dict[str, Any]) -> tuple[Path, ...]:
     return files
 
 
+# A name that must never appear in this public repository is listed by the
+# SHA-256 of its lower-cased form, so the list does not publish what it keeps
+# out. A file's candidates are its tokens (an email, a hostname, a setting's
+# name) and its runs of one to three plain words (a brand's name).
+TOKEN = re.compile(r"[a-z0-9_.+@-]+")
+WORD = re.compile(r"[a-z0-9]+")
+
+
+def _hashed_hits(content: str, hashes: set[str]) -> list[str]:
+    candidates = {token.strip("._+@-") for token in TOKEN.findall(content)}
+    words = WORD.findall(content)
+    for n in (1, 2, 3):
+        candidates.update(" ".join(words[i : i + n]) for i in range(len(words) - n + 1))
+    return sorted(c for c in candidates if c and hashlib.sha256(c.encode()).hexdigest() in hashes)
+
+
+def tracked_files() -> tuple[Path, ...]:
+    """Every file git tracks: the whole repository is public, not only the package."""
+    try:
+        listed = subprocess.run(
+            ["git", "ls-files", "-z"], cwd=REPO_ROOT, check=True, capture_output=True
+        ).stdout.decode().split("\0")
+    except (OSError, subprocess.CalledProcessError):
+        return ()
+    return tuple(REPO_ROOT / name for name in listed if name and (REPO_ROOT / name).is_file())
+
+
 def validate_boundary(
     manifest: dict[str, Any], files: tuple[Path, ...]
 ) -> dict[str, Any]:
@@ -61,8 +91,19 @@ def validate_boundary(
         str(value).casefold()
         for value in manifest.get("forbidden_content_fragments") or []
     ]
+    hashes = {str(value) for value in manifest.get("forbidden_content_sha256") or []}
     violations: list[str] = []
     content_violations: list[str] = []
+    for path in sorted({*files, *tracked_files()}):
+        relative = path.relative_to(REPO_ROOT).as_posix()
+        if hashes and relative != "evals/open_source/PACKAGE_MANIFEST.json":
+            try:
+                text = path.read_text(errors="replace").casefold()
+            except OSError:
+                text = ""
+            named = _hashed_hits(text, hashes)
+            if named:
+                content_violations.append(f"{relative}: {named}")
     for path in files:
         relative = path.relative_to(REPO_ROOT).as_posix()
         lowered = relative.casefold()

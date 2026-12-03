@@ -111,8 +111,8 @@ directory and are excluded from source control.
 
 ## What comes next
 
-There is no blind preference result in this baseline report. Once Magister PR
-#890 is available only on Team+Test, run the same Terra xhigh profile through
+There is no blind preference result in this baseline report. Once the pending
+Magister change is available on its internal test project, run the same Terra xhigh profile through
 the private Magister adapter, export sanitized evidence, and use
 `marketing-benchmark compare` to enforce parity. Reliability deltas are scored
 for every matched pair; only pairs where both systems passed end to end enter

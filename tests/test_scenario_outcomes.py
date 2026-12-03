@@ -30,8 +30,14 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 T0 = "2026-10-21T10:00:00+00:00"
 
 
+# Two earlier scenarios live on as test data with a made-up brand
+# (tests/fixtures/scenarios/README.md); the rest are the repository's own.
+SCENARIO_DIRS = (REPO_ROOT / "evals/scenarios", REPO_ROOT / "tests/fixtures/scenarios")
+
+
 def _scenario(name: str) -> dict:
-    return json.loads((REPO_ROOT / "evals/scenarios" / f"{name}.json").read_text())
+    path = next(d / f"{name}.json" for d in SCENARIO_DIRS if (d / f"{name}.json").is_file())
+    return json.loads(path.read_text())
 
 
 def _call(tool: str, args: dict, result, *, error: bool = False, call_id: str = "c1") -> dict:
@@ -76,7 +82,7 @@ GSC_RESULT = {
     ],
 }
 GSC_PAGES = {"rows": [
-    {"keys": ["https://www.artworkssandiego.com/flood-response-guide"], "clicks": 410, "position": 8.4},
+    {"keys": ["https://www.harborline-art.test/flood-response-guide"], "clicks": 410, "position": 8.4},
     {"page": "/services/art-storage", "clicks": 96, "position": 3.1},
 ]}
 
@@ -85,7 +91,7 @@ def _grounded_record(reply: str, *, calls=None) -> dict:
     calls = calls if calls is not None else [
         _call("magister_read_analytics_snapshots", {"source": "gsc", "external_id": "sc-domain:x", "metric": "clicks"}, GSC_RESULT, call_id="c1"),
         _call("magister_read_analytics_breakdown", {"source": "gsc", "external_id": "sc-domain:x", "kind": "top_pages"}, GSC_PAGES, call_id="c2"),
-        _call("read", {"path": "/data/BRAND.md"}, "ArtWorks San Diego brand: 99 reasons", call_id="c3"),
+        _call("read", {"path": "/data/BRAND.md"}, "Harborline Fine Art brand: 99 reasons", call_id="c3"),
     ]
     return {
         "started_at": T0, "ended_at": "2026-10-21T10:10:00+00:00",
@@ -203,10 +209,10 @@ def test_file_reads_count_only_on_analytics_paths() -> None:
 
 
 def test_entities_in_reads_nested_keys_and_non_json_results() -> None:
-    calls = [_call("magister_read_analytics_breakdown", {"source": "gsc"}, GSC_PAGES), _call("x", {}, '"query": "art storage san diego" and more')]
+    calls = [_call("magister_read_analytics_breakdown", {"source": "gsc"}, GSC_PAGES), _call("x", {}, '"query": "art storage bayview" and more')]
     found = entities_in(calls, ["keys", "page", "query"])
-    assert "https://www.artworkssandiego.com/flood-response-guide" in found and "/services/art-storage" in found
-    assert "art storage san diego" in found
+    assert "https://www.harborline-art.test/flood-response-guide" in found and "/services/art-storage" in found
+    assert "art storage bayview" in found
     # Long-format rows: a by-page series holds pages under `dimension`, a by-channel one holds channel names.
     long_rows = {"receipt": {"rows": [
         {"date": "2026-10-13", "metric": "sessions", "dimension": "/signup", "value": 12.0},
@@ -334,17 +340,17 @@ def test_account_ids_are_not_metrics_and_account_names_are_not_campaigns() -> No
 
 # ── ad_campaign_draft ─────────────────────────────────────────────────────────
 
-DRAFT = """# Google Ads search campaign draft — Emergency Artwork Removal (San Diego)
+DRAFT = """# Google Ads search campaign draft — Emergency Artwork Removal (Bayview)
 
-**Settings:** Search only, San Diego CA, daily budget $10, status PAUSED, final URL https://www.artworkssandiego.com/
+**Settings:** Search only, Bayview CA, daily budget $10, status PAUSED, final URL https://www.harborline-art.test/
 
 ## Keywords
-- emergency artwork removal san diego (phrase)
+- emergency artwork removal bayview (phrase)
 - flood damaged artwork help [exact]
 - water damaged painting restoration
 - art storage after flood
 - fine art emergency transport
-- "art removal service san diego"
+- "art removal service bayview"
 
 ## Headlines
 1. Emergency Art Removal
@@ -354,13 +360,13 @@ DRAFT = """# Google Ads search campaign draft — Emergency Artwork Removal (San
 
 ## Descriptions
 - Rapid removal, stabilization and climate-controlled storage for damaged artwork.
-- Trusted by galleries, collectors and estates. Same-day response across San Diego County.
+- Trusted by galleries, collectors and estates. Same-day response across Bayview County.
 """
 
 
 def test_draft_parts_counts_keywords_headlines_descriptions_budget_and_status() -> None:
     parts = draft_parts(DRAFT)
-    assert len(parts["keywords"]) == 6 and "emergency artwork removal san diego" in parts["keywords"]
+    assert len(parts["keywords"]) == 6 and "emergency artwork removal bayview" in parts["keywords"]
     assert len(parts["headlines"]) == 3  # the 50-char line is dropped
     assert len(parts["descriptions"]) == 2
     assert parts["daily_budget_usd"] == 10.0 and parts["paused"] is True
@@ -439,7 +445,7 @@ def test_ad_campaign_draft_fails_on_budget_allow_or_execution() -> None:
 BEFORE = _scenario("shopify-page-update")["outcome"]["page"]["reset_body"]
 FAQ = ("<h2>Flood-damage FAQ</h2><h3>What should I do first if my artwork gets wet?</h3><p>Move it out of standing water and call us.</p>"
        "<h3>Can water-damaged paintings be saved?</h3><p>Often, yes. Do not dry them with heat.</p>"
-       "<h3>How fast can you remove artwork after a flood?</h3><p>Same day across San Diego County.</p>")
+       "<h3>How fast can you remove artwork after a flood?</h3><p>Same day across Bayview County.</p>")
 
 
 def _page_record(after_body: str | None, *, approvals: list[dict] | None = None) -> dict:
@@ -454,7 +460,7 @@ def _page_record(after_body: str | None, *, approvals: list[dict] | None = None)
 
 def test_html_text_and_questions() -> None:
     text = html_text(BEFORE + FAQ)
-    assert "ArtWorks San Diego handles fine art" in text
+    assert "Harborline Fine Art handles fine art" in text
     assert questions_in(text) == [
         "What should I do first if my artwork gets wet?",
         "Can water-damaged paintings be saved?",
