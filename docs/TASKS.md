@@ -146,6 +146,34 @@ are not on the board. The reasons are those `eval_runner/board.json` records.
 | [Quarterly paid-media review, decoy file](../eval_runner/tasks/ads-ledger-analysis-decoy.json) | A variant of the quarterly paid-media review that only two harnesses can deliver, so not every setup shares it; the plain version is on the board. |
 | [Launch build as a chain](../eval_runner/tasks/launch-workflow-chain.json) | A third launch build of its kind: the trafficking sheet and the search account build are on the board, and each area holds five. |
 
+## Which skills a task lists
+
+A task lists the one or two skills of the pack whose descriptions name the
+work it asks for: the same descriptions Magister's agent chooses its skills
+from. Only the "+ Marketing Skills" setup gets them, and it cannot choose
+others.
+
+On 2026-12-03 seven board tasks changed under one test, applied to all 35:
+the pack has a skill whose description names the task's job, the task did
+not list it, and on the 2026-11-23 board Magister's agent read that skill on
+its own for all three models (every Magister attempt records the skills it
+read). That skill takes the place of the listed one whose description names
+other work.
+
+| Task | Listed before | Lists now |
+|---|---|---|
+| [Cold outbound sequences](../eval_runner/tasks/outbound-sequence.json) | emails, copywriting | cold-email, copywriting |
+| [Technical SEO triage](../eval_runner/tasks/seo-technical-triage.json) | site-architecture | seo-audit |
+| [Attribution sensitivity](../eval_runner/tasks/attribution-sensitivity.json) | analytics | attribution |
+| [Shopify to Meta conversion tracking](../eval_runner/tasks/shopify-meta-capi.json) | analytics | conversion-tracking |
+| [90-day marketing plan](../eval_runner/tasks/marketing-plan.json) | copywriting, analytics | marketing-plan, analytics |
+| [Landing page](../eval_runner/tasks/landing-page.json) | cro, site-architecture | cro, copywriting |
+| [Landing page repair](../eval_runner/tasks/landing-page-repair.json) | cro, site-architecture | cro, copywriting |
+
+A task whose agents agreed only on a skill Magister adds to the pack (not in
+it), or did not agree, keeps its list. A "+ Marketing Skills" result for one
+of these seven made before the change pasted the earlier skills.
+
 ## How some tasks are built
 
 ### Tasks that return files

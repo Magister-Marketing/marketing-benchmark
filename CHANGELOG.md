@@ -2,6 +2,23 @@
 
 ## Unreleased
 
+- Seven board tasks paste a different skill in the "with skills" arm, under
+  one rule written in `docs/TASKS.md` ("Which skills a task lists"): where
+  the pack has a skill whose description names the task's job, the task did
+  not list it, and Magister's agent read it on its own for all three models
+  on the 2026-11-23 board, it takes the place of the listed skill whose
+  description names other work. Cold outbound sequences paste `cold-email`
+  instead of `emails` (whose description is lifecycle sequences only);
+  technical SEO triage `seo-audit` instead of `site-architecture`;
+  attribution sensitivity `attribution` and Shopify to Meta tracking
+  `conversion-tracking` instead of `analytics`; the marketing plan
+  `marketing-plan` instead of `copywriting`; both landing page tasks
+  `copywriting` instead of `site-architecture`. `attribution`, `cold-email`,
+  `conversion-tracking` and `marketing-plan` are copied unchanged from the
+  same pin (`e639d6a`). A "with skills" result for these tasks made before
+  this change is not comparable with one made after it; the other setups
+  are unchanged.
+
 - The "with skills" arm's vendored skill files are refreshed, unchanged,
   to Magister's marketingskills fork at `e639d6a` (pack version 2.8.24).
   Five of the fourteen files change. `emails` (2.0.4) and `seo-audit` (2.0.1)
